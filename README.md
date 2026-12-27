@@ -1,62 +1,124 @@
+<div align="center">
+
 # Clinic Tokens
 
-A single-page reception queue for small clinics that assigns numbered tokens and calls the next patient in order.
+A lightweight, browser-based patient queue for small clinics.
 
-## Key Features
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 
-- Book a token with a patient name and phone number. Numbers start at `1` and increase by `1`.
-- Cancel a waiting token. Cancelled numbers are never reused.
-- Call the next patient. Picks the lowest-numbered waiting token and marks it `called`.
-- View all tokens with number, name, phone, and status (`waiting`, `called`, or `cancelled`).
-- See live summary cards: now calling, waiting count and next in line, and active count against the daily limit of `20`. Cancelled tokens do not count toward the limit.
-- Validate input in the form: names contain only letters and spaces (2–50 characters); phone numbers are 11 digits starting with `03` and auto-format as `03XX-XXXXXXX`.
-- Refuse duplicate waiting phone numbers, cancelling non-waiting tokens, and bookings past the daily limit with clear on-page messages.
-- Save tokens in `localStorage` under `clinic_tokens_v1` so data survives a refresh.
-- Run the 8 built-in rule tests (`T1`–`T8`) in the browser.
+</div>
 
-## Tech Stack
+## What is this?
 
-- HTML5 and CSS (inline in `index.html`), vanilla JavaScript. No frameworks or build tools.
-- Browser `localStorage` API for persistence.
-- No dependency file exists (no `package.json` or equivalent). No packages are installed.
-- Custom browser test harness (`test-tool.js`, `tests.html`, `tests.js`). No test framework or external API.
+Clinic Tokens is a single-page application for managing a clinic reception queue. Reception staff can book patients, cancel waiting tokens, and call the next patient in number order.
 
-## Prerequisites & Setup
+The app runs entirely in the browser with vanilla HTML, CSS, and JavaScript. Token records persist with `localStorage`, and the daily active-patient limit is 20.
 
-Requirements: a modern web browser. Nothing to install or build.
+## Features
 
-No environment variables are needed. The code reads no `.env` file, config file, or process environment.
+- Sequential token numbers starting at `1`
+- Patient name and Pakistani mobile-phone validation
+- Automatic phone formatting: `0300-1234567`
+- Duplicate waiting-phone prevention
+- Lowest-numbered waiting-token selection
+- Waiting, called, and cancelled status tracking
+- Live waiting count, next-patient, active-patient, and current-call summaries
+- Cancelled numbers that are never reused
+- Browser refresh persistence through `localStorage`
+- Clear success and refusal messages
+- Eight built-in browser tests
 
-1. Open the project folder in a terminal.
-2. Open the app in your browser:
+## Quick Start
+
+### Run the app
+
+Requirements: a modern desktop or mobile browser. No installation or build step is needed.
+
+1. Download or clone the repository.
+2. Open `index.html` in your browser.
+
+On Windows PowerShell:
 
 ```powershell
 start index.html
 ```
 
-3. Run the built-in tests in your browser:
+### Run the tests
+
+Open `tests.html` in the browser:
 
 ```powershell
 start tests.html
 ```
 
-Both pages use plain relative `<script>` tags, so no server is required.
+The page reports the status of tests `T1` through `T8`. All eight tests should pass.
 
-## Project Structure
+## How to use
 
-All files are at the repository root; there are no subfolders.
+1. Enter a patient name containing 2–50 letters or spaces.
+2. Enter an 11-digit phone number beginning with `03`.
+3. Select **Book token**.
+4. Use **Call next** to call the lowest-numbered waiting patient.
+5. Use **Cancel** beside a waiting token to cancel it.
+
+Valid phone entries are automatically formatted as `03XX-XXXXXXX`.
+
+## Booking rules
+
+- A name and phone number are required.
+- The same phone number cannot have more than one waiting token.
+- Waiting and called tokens count toward the 20-patient daily limit.
+- Cancelled tokens do not count toward the limit.
+- Only waiting tokens can be cancelled.
+- Called and cancelled token numbers are never reused.
+- Calling next skips cancelled tokens and calls the lowest waiting token.
+- Invalid actions leave the existing queue unchanged.
+
+## Data persistence
+
+Token data is saved in the browser under the `localStorage` key:
+
+```text
+clinic_tokens_v1
+```
+
+The saved value is a JSON array. Clearing browser storage removes the saved clinic queue.
+
+## Project structure
 
 ```text
 .
-├── index.html       # Page markup, inline CSS, and script tags
-├── logic.js         # Pure queue rules: createClinic, book, cancel, callNext, getTokens
-├── ui.js            # DOM wiring, form validation, and localStorage persistence
-├── tests.html       # Browser page that runs the tests
-├── test-tool.js     # Minimal test helpers (test, equal, accepted, refused)
-├── tests.js         # Given rule tests T1–T8
-├── client-brief.md  # Client requirements brief
-├── spec.md          # Feature spec and rules R1–R9
-├── plan.md          # Implementation plan
-├── tasks.md         # Task checklist
-└── AGENTS.md        # Project rules for AI assistants
+├── index.html        # Application markup and inline CSS
+├── logic.js          # Pure clinic queue rules
+├── ui.js             # DOM handlers and localStorage persistence
+├── tests.html        # Browser test runner page
+├── test-tool.js      # Minimal test helper functions
+├── tests.js          # Tests T1–T8 and test data
+├── AGENTS.md         # Project rules for AI-assisted work
+├── client-brief.md   # Original client requirements
+├── spec.md           # Complete specifications and edge cases
+├── plan.md           # Implementation plan
+└── tasks.md          # Development task checklist
 ```
+
+## Documentation
+
+| Resource | Description |
+|----------|-------------|
+| [spec.md](spec.md) | Feature requirements, rules, validation, and edge cases |
+| [plan.md](plan.md) | File responsibilities and implementation details |
+| [tasks.md](tasks.md) | Completed implementation tasks and verification checks |
+| [client-brief.md](client-brief.md) | Original clinic requirements |
+
+## Contributing
+
+This is a small browser project built with plain HTML, CSS, and JavaScript. Keep changes dependency-free and follow the rules in [AGENTS.md](AGENTS.md).
+
+Before changing behavior:
+
+1. Update `spec.md`, `plan.md`, and `tasks.md`.
+2. Keep `logic.js` separate from the DOM and `localStorage`.
+3. Do not modify `test-tool.js`, `tests.html`, or tests `T1`–`T8`.
+4. Run `tests.html` and manually verify `index.html`.
