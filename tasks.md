@@ -2,5 +2,10 @@
 
 Write 5 to 8 tasks. Each one needs its rule numbers and a check.
 
-- [ ] Task 1 (R1): ... Check: ...
-- [ ] Task 2 (R_): ... Check: ...
+- [ ] Task 1 (R1, R3, R4, R7): Build `createClinic({ limit, tokens })` and `getTokens()` in `logic.js` with default limit `20`, safe cloning of saved `tokens`, and `nextToken` set to highest existing token + 1. Check: `logic.js` contains no DOM or `localStorage` code, and `createClinic()` returns `{ book, cancel, callNext, getTokens }`.
+- [ ] Task 2 (R1, R2, R3, R6): Implement `book({ name, phone })` in `logic.js` with blank-input validation, duplicate-waiting-phone check, active-count (`waiting` + `called`) limit check, and clear refusal messages without mutating state. Check: Tests `T1`, `T2`, `T3`, and `T4` pass in `tests.html`, and blank name/phone is refused with an error message.
+- [ ] Task 3 (R4, R6): Implement `cancel(token)` in `logic.js` so only existing `waiting` tokens can be cancelled, cancelled numbers are never reused, and invalid/already-called/already-cancelled requests return a refusal message without changes. Check: Tests `T5` and `T6` pass in `tests.html`, and cancelling a non-waiting or missing token returns `{ ok: false, error }`.
+- [ ] Task 4 (R5, R6): Implement `callNext()` in `logic.js` to mark the lowest-numbered `waiting` token as `called`, or refuse with a clear error message if nobody is waiting. Check: Tests `T7` and `T8` pass in `tests.html` (all `8 of 8 tests passed`).
+- [ ] Task 5 (R1, R4, R5, R6): Build the `index.html` page structure and CSS (booking form, "Call next" button, message area, active count/limit summary, token list table) using normal `<script src="logic.js">` and `<script src="ui.js">` tags. Check: Opening `index.html` in a browser renders cleanly with no console errors.
+- [ ] Task 6 (R1–R7): Create `ui.js` to wire booking, cancel, and "Call next" actions to `createClinic()`, display clear refusal/success messages, render all token statuses (with Cancel enabled only for `waiting`), and save/load tokens via `localStorage` safely. Check: Booking, cancelling, calling next, error display, and page refresh persistence all work in `index.html`.
+- [ ] Task 7 (R1–R7): Run end-to-end checks on `tests.html` and `index.html` covering every rule and edge case (re-booking after called/cancelled, limit of 20, cancelled number never reused, empty queue, corrupted `localStorage` fallback). Check: `8 of 8 tests passed` in `tests.html` and all manual scenarios in `index.html` behave as specified in `spec.md`.
