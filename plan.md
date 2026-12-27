@@ -46,8 +46,10 @@ Functions in `ui.js`:
 - `loadTokens()` (`R7`): Reads and safely parses `localStorage.getItem("clinic_tokens_v1")`.
 - `saveTokens(tokens)` (`R7`): Writes `JSON.stringify(clinic.getTokens())` to `localStorage` after each accepted change.
 - `showMessage(text, isError)` (`R6`): Shows a clear success or error message on the page without changing token state.
+- `formatPhone(value)` (`R8`): Strips non-digits, limits input to 11 digits, and inserts `-` after the 4th digit (`XXXX-XXXXXXX`).
+- `isValidPhone(value)` (`R8`): Returns `true` only when the formatted phone matches `/^\d{4}-\d{7}$/`.
 - `render()` (UI, `R6`): Renders the token list (with a Cancel button on `"waiting"` tokens only), remaining daily capacity (`active / limit`), and the currently called token (if any).
-- Event handlers for booking form submit, "Call next" button click, and Cancel button clicks (`R1`–`R7`).
+- Event handlers for phone input auto-formatting (`R8`), booking form submit (validates `R8` then calls `clinic.book()`), "Call next" button click, and Cancel button clicks (`R1`–`R8`).
 
 ## How we will test
 - Open `tests.html` in a browser and confirm all 8 given tests (`T1`–`T8`) pass (`8 of 8 tests passed`).

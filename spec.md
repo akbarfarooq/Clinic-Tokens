@@ -20,6 +20,7 @@ A simple single-page Clinic Tokens app for a small clinic desk. Patients current
 - R5: "Call next" picks the lowest-numbered `waiting` token and marks its status as `called`.
 - R6: If any action is refused, or if nobody is waiting when calling next, nothing changes and a clear error message is returned and displayed on the page.
 - R7: Saved token data persists in `localStorage` so it is still there after refreshing the page.
+- R8: Phone numbers in the booking form are limited to 11 digits (digits only) with a `-` automatically inserted after the 4th digit (format `XXXX-XXXXXXX`, e.g., `0300-1234567`). Bookings with fewer than 11 digits are refused with a clear error message. (Enforced in `ui.js`/`index.html` so the existing `logic.js` tests `T1`–`T8`, which use `"0300-1"`, continue to pass.)
 
 ## Edge cases
 - **Missing or blank name or phone (R1, R6):** Refuse the booking, do not create a token or advance the counter, and return a clear message (e.g., name and phone are required).
@@ -32,7 +33,8 @@ A simple single-page Clinic Tokens app for a small clinic desk. Patients current
 - **Out-of-order cancellation before calling next (R5):** If token 1 is cancelled while tokens 2 and 3 are waiting, "Call next" skips token 1 and calls token 2.
 - **Loading saved tokens on startup (R1, R4, R7):** When initialized with saved `tokens`, the next token number continues from `highest existing token number + 1` (never reusing a cancelled or called number), and if no saved data exists yet, the clinic starts empty with next token `1`.
 - **Empty or unreadable saved data (R7):** If `localStorage` has no data or invalid JSON, start cleanly with an empty list instead of crashing.
-- **Whitespace in inputs:** Trim leading/trailing spaces from name and phone so `"   "` is treated as blank (pending confirmation on phone formatting rules below).
+- **Whitespace in inputs:** Trim leading/trailing spaces from name and phone so `"   "` is treated as blank.
+- **Phone formatting and 11-digit limit (R8, R6):** Non-digit characters typed or pasted into the phone field are stripped, digits are capped at 11, and `-` is auto-added after the 4th digit (e.g., `03001234567` becomes `0300-1234567`). Submitting a phone number with fewer than 11 digits is refused in `ui.js` with a clear error message and does not create a token.
 
 ## Not included
 - User login or accounts
@@ -42,3 +44,4 @@ A simple single-page Clinic Tokens app for a small clinic desk. Patients current
 
 ## Change log
 - Version 1: First version written from `client-brief.md` (R1–R7).
+- Version 2: Added `R8` (11-digit phone number limit with auto `-` after the 4th digit) in `index.html` and `ui.js`, keeping `logic.js` compatible with given tests `T1`–`T8`.

@@ -52,6 +52,18 @@
     }
   }
 
+  function formatPhone(value) {
+    const digits = String(value || "").replace(/\D/g, "").slice(0, 11);
+    if (digits.length > 4) {
+      return digits.slice(0, 4) + "-" + digits.slice(4);
+    }
+    return digits;
+  }
+
+  function isValidPhone(value) {
+    return /^\d{4}-\d{7}$/.test(value);
+  }
+
   function showMessage(text, type) {
     if (!text) {
       messageEl.textContent = "";
@@ -185,9 +197,17 @@
 
   function handleBook(event) {
     event.preventDefault();
+    const formattedPhone = formatPhone(phoneInput.value);
+    phoneInput.value = formattedPhone;
+
+    if (formattedPhone && !isValidPhone(formattedPhone)) {
+      showMessage("Phone number must be 11 digits (e.g. 0300-1234567).", "error");
+      return;
+    }
+
     const result = clinic.book({
       name: nameInput.value,
-      phone: phoneInput.value
+      phone: formattedPhone
     });
 
     if (!result.ok) {
@@ -232,6 +252,9 @@
     render();
   }
 
+  phoneInput.addEventListener("input", function () {
+    phoneInput.value = formatPhone(phoneInput.value);
+  });
   bookForm.addEventListener("submit", handleBook);
   callNextBtn.addEventListener("click", handleCallNext);
 
