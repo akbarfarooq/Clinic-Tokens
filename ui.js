@@ -60,8 +60,22 @@
     return digits;
   }
 
+  function isValidName(value) {
+    const trimmed = String(value || "").trim();
+    if (!trimmed) {
+      return { ok: false, error: "Patient name is required." };
+    }
+    if (!/^[A-Za-z ]+$/.test(trimmed)) {
+      return { ok: false, error: "Patient name must contain only letters and spaces." };
+    }
+    if (trimmed.length < 2 || trimmed.length > 50) {
+      return { ok: false, error: "Patient name must be between 2 and 50 characters." };
+    }
+    return { ok: true };
+  }
+
   function isValidPhone(value) {
-    return /^\d{4}-\d{7}$/.test(value);
+    return /^03\d{2}-\d{7}$/.test(value);
   }
 
   function showMessage(text, type) {
@@ -197,16 +211,33 @@
 
   function handleBook(event) {
     event.preventDefault();
+    const trimmedName = String(nameInput.value || "").trim();
     const formattedPhone = formatPhone(phoneInput.value);
     phoneInput.value = formattedPhone;
 
-    if (formattedPhone && !isValidPhone(formattedPhone)) {
-      showMessage("Phone number must be 11 digits (e.g. 0300-1234567).", "error");
+    if (!trimmedName && !formattedPhone) {
+      showMessage("Name and phone number are required.", "error");
+      return;
+    }
+
+    const nameCheck = isValidName(trimmedName);
+    if (!nameCheck.ok) {
+      showMessage(nameCheck.error, "error");
+      return;
+    }
+
+    if (!formattedPhone) {
+      showMessage("Phone number is required.", "error");
+      return;
+    }
+
+    if (!isValidPhone(formattedPhone)) {
+      showMessage("Phone number must start with 03 and be 11 digits (e.g. 0300-1234567).", "error");
       return;
     }
 
     const result = clinic.book({
-      name: nameInput.value,
+      name: trimmedName,
       phone: formattedPhone
     });
 

@@ -706,12 +706,13 @@
         <form id="book-form" class="book-form" novalidate>
           <div class="field">
             <label for="patient-name">Patient name</label>
-            <input id="patient-name" name="name" type="text" placeholder="e.g. Ayesha Khan" autocomplete="name">
+            <input id="patient-name" name="name" type="text" maxlength="50" placeholder="e.g. Ayesha Khan" autocomplete="name">
+            <div class="field-hint">Letters only · 2 to 50 characters</div>
           </div>
           <div class="field">
             <label for="patient-phone">Phone number</label>
             <input id="patient-phone" name="phone" type="tel" inputmode="numeric" maxlength="12" placeholder="0300-1234567" autocomplete="tel">
-            <div class="field-hint">11 digits · dash added automatically</div>
+            <div class="field-hint">Starts with 03 · 11 digits · auto dash</div>
           </div>
           <button type="submit" class="btn-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

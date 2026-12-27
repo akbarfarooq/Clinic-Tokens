@@ -47,9 +47,10 @@ Functions in `ui.js`:
 - `saveTokens(tokens)` (`R7`): Writes `JSON.stringify(clinic.getTokens())` to `localStorage` after each accepted change.
 - `showMessage(text, isError)` (`R6`): Shows a clear success or error message on the page without changing token state.
 - `formatPhone(value)` (`R8`): Strips non-digits, limits input to 11 digits, and inserts `-` after the 4th digit (`XXXX-XXXXXXX`).
-- `isValidPhone(value)` (`R8`): Returns `true` only when the formatted phone matches `/^\d{4}-\d{7}$/`.
+- `isValidName(value)` (`R9`): Returns `{ ok: true }` only when the trimmed name contains letters/spaces only (`/^[A-Za-z ]+$/`) and has length `2`–`50`; otherwise returns `{ ok: false, error }`.
+- `isValidPhone(value)` (`R8`): Returns `true` only when the formatted phone matches `/^03\d{2}-\d{7}$/`.
 - `render()` (UI, `R6`): Renders the token list (with a Cancel button on `"waiting"` tokens only), remaining daily capacity (`active / limit`), and the currently called token (if any).
-- Event handlers for phone input auto-formatting (`R8`), booking form submit (validates `R8` then calls `clinic.book()`), "Call next" button click, and Cancel button clicks (`R1`–`R8`).
+- Event handlers for phone input auto-formatting (`R8`), booking form submit (validates `R9` and `R8` then calls `clinic.book()`), "Call next" button click, and Cancel button clicks (`R1`–`R9`).
 
 ## How we will test
 - Open `tests.html` in a browser and confirm all 8 given tests (`T1`–`T8`) pass (`8 of 8 tests passed`).
